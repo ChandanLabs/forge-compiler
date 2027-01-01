@@ -12,6 +12,7 @@
     "@forge-compiler/schemas": "1.0.0"
   },
   "devDependencies": {
+    "@types/node": "^22.20.8",
     "typescript": "^5.4.0"
   }
 }
