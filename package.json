@@ -7,8 +7,8 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run build --workspaces",
-    "test": "npm run test --workspaces",
+    "build": "npm run build -w @forge-compiler/schemas && npm run build -w @forge-compiler/core && npm run build -w @forge-compiler/cli",
+    "test": "npm run build && npm run test --workspaces --if-present",
     "lint": "echo 'Running workspace lint checks...'"
   },
   "keywords": ["compiler", "ast", "code-generation", "sast", "motion-dsl", "cli", "forge"],

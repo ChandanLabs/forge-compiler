@@ -5,7 +5,7 @@
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsc",
-    "test": "node --test dist/**/*.test.js"
+    "test": "node --test"
   },
   "dependencies": {
     "@forge-compiler/schemas": "1.0.0"

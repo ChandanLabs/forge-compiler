@@ -29,7 +29,8 @@ export class SASTScanner {
           message: "Detected string-interpolated SQL query. Replaced with parameterized placeholder guard.",
           autoFixed: true
         });
-content = content.replace(sqliPattern, 'query(/* PARAMETERIZED */ "$1", [])');      }
+        content = content.replace(sqliPattern, () => 'query(/* PARAMETERIZED */ "$1", [])');
+      }
 
       // Detect unsafe HTML injection in frontend artifacts
       if (artifact.kind === "frontend" && content.includes("dangerouslySetInnerHTML")) {

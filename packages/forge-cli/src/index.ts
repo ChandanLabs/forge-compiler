@@ -52,6 +52,11 @@ function compileProject() {
   const compiler = new ForgeCompiler();
   const { artifacts, report } = compiler.compile(spec);
 
+  if (!report.approved) {
+    console.error("Meta-Validator reported issues:", JSON.stringify(report, null, 2));
+    process.exit(1);
+  }
+
   const outDir = path.join(cwd, "output");
   for (const artifact of artifacts) {
     const dest = path.join(outDir, artifact.path);
@@ -60,8 +65,21 @@ function compileProject() {
   }
 
   console.log(`Forge compile complete. Artifacts: ${report.artifactCount}, Approved: ${report.approved}`);
+}
+
+function auditProject() {
+  if (!fs.existsSync(configPath)) {
+    console.error("Missing forge.config.json. Run `forge init` first.");
+    process.exit(1);
+  }
+
+  const spec = JSON.parse(fs.readFileSync(configPath, "utf8")) as ForgeProjectSpec;
+  const compiler = new ForgeCompiler();
+  const { report } = compiler.compile(spec);
+
+  console.log("Forge audit complete (no files emitted).");
+  console.log(JSON.stringify(report, null, 2));
   if (!report.approved) {
-    console.error("Meta-Validator reported issues:", JSON.stringify(report, null, 2));
     process.exit(1);
   }
 }
@@ -73,7 +91,10 @@ switch (command) {
   case "compile":
     compileProject();
     break;
+  case "audit":
+    auditProject();
+    break;
   default:
-    console.log("Usage: forge <init|compile>");
+    console.log("Usage: forge <init|compile|audit>");
     process.exit(command ? 1 : 0);
 }
