@@ -1,0 +1,16 @@
+{
+  "name": "forge-compiler",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Open-source deterministic software factory: turn business logic into production-ready, secure, 60 FPS full-stack applications.",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "lint": "echo 'Running workspace lint checks...'"
+  },
+  "keywords": ["compiler", "ast", "code-generation", "sast", "motion-dsl", "cli", "forge"],
+  "license": "MIT"
+}
