@@ -22,6 +22,7 @@ export class SASTScanner {
       // Detect unparameterized string-interpolated SQL queries
       const sqliPattern = /query\(`([^`]*\$\{[^}]+\}[^`]*)`\)/g;
       if (sqliPattern.test(content)) {
+        sqliPattern.lastIndex = 0;
         findings.push({
           ruleId: "FORGE-SQLI-001",
           severity: "critical",
@@ -29,7 +30,7 @@ export class SASTScanner {
           message: "Detected string-interpolated SQL query. Replaced with parameterized placeholder guard.",
           autoFixed: true
         });
-        content = content.replace(sqliPattern, () => 'query(/* PARAMETERIZED */ "$1", [])');
+        content = content.replace(sqliPattern, (_, sql: string) => `query(/* PARAMETERIZED */ "${sql}", [])`);
       }
 
       // Detect unsafe HTML injection in frontend artifacts
