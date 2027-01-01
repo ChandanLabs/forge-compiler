@@ -47,7 +47,7 @@ test("MotionDSLEngine emits composited tokens within its frame budget", () => {
   assert.equal(motion.validateNoLayoutThrash(tokens).frameBudgetMs, 16.67);
 });
 
-test("SASTScanner replaces interpolated SQL with its parameterized guard", () => {
+test("SASTScanner replaces interpolated SQL with its captured query and no literal placeholder", () => {
   const scanner = new SASTScanner();
   const result = scanner.scanAndFix([{
     path: "service.ts",
@@ -56,8 +56,13 @@ test("SASTScanner replaces interpolated SQL with its parameterized guard", () =>
   }]);
 
   assert.equal(result.findings.length, 1);
+  assert.equal(result.findings[0].ruleId, "FORGE-SQLI-001");
   assert.equal(result.findings[0].autoFixed, true);
-  assert.equal(result.artifacts[0].content, 'database.query(/* PARAMETERIZED */ "$1", [])');
+  assert.equal(
+    result.artifacts[0].content,
+    'database.query(/* PARAMETERIZED */ "SELECT * FROM users WHERE id = ${id}", [])'
+  );
+  assert.doesNotMatch(result.artifacts[0].content, /"\$1"/);
 });
 
 test("MetaValidator blocks domain errors and unfixed critical findings", () => {
